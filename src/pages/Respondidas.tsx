@@ -28,10 +28,10 @@ const Respondidas = () => {
         {notifications.map((notification) => (
           <Card key={notification.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-600" />
+                  <div className="flex items-center gap-2 min-w-0">
+                    <CheckCircle className="h-4 w-4 text-status-completed" />
                     <CardTitle className="text-lg">{notification.type}</CardTitle>
                   </div>
                   <p className="text-sm text-muted-foreground">
@@ -41,13 +41,13 @@ const Respondidas = () => {
                     Notificação: {notification.date} • Resposta: {notification.respondedDate}
                   </p>
                 </div>
-                <Badge className="bg-green-500 hover:bg-green-600">
+                <Badge className="bg-status-completed hover:bg-status-completed/90">
                   Respondida
                 </Badge>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button variant="outline">Ver Detalhes</Button>
                 <Button
                   variant="outline"

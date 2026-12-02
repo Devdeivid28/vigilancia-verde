@@ -1,4 +1,4 @@
-import { Home, Clock, CheckCircle, Archive, Search, Settings, LogOut, Users } from 'lucide-react';
+import { Home, Clock, CheckCircle, Archive, Search, Settings, LogOut, Users, Activity } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import {
   Sidebar,
@@ -17,9 +17,10 @@ import { useAuth } from '@/contexts/AuthContext';
 import logoSinea from '@/assets/sinea-logo-tipo-gradiente.png';
 
 export function AppSidebar() {
-  const { state } = useSidebar();
+  const { state, isMobile, setOpenMobile } = useSidebar();
   const { user, logout } = useAuth();
-  const collapsed = state === 'collapsed';
+  const collapsed = !isMobile && state === 'collapsed';
+  const closeMobileMenu = () => { if (isMobile) setOpenMobile(false); };
 
   const navigationItems = [
     { title: 'Painel', url: '/dashboard', icon: Home },
@@ -35,18 +36,19 @@ export function AppSidebar() {
 
   const getNavClass = ({ isActive }: { isActive: boolean }) =>
     isActive
-      ? 'bg-sidebar-accent text-sidebar-primary font-medium'
+      ? 'bg-sidebar-accent text-sidebar-primary font-semibold'
       : 'hover:bg-sidebar-accent/50 text-sidebar-foreground';
 
   return (
-    <Sidebar className={collapsed ? 'w-14' : 'w-64'} collapsible="icon">
-      <SidebarHeader className="border-b border-sidebar-border p-4">
+    <Sidebar collapsible="icon">
+      <SidebarHeader className={`border-b border-sidebar-border py-6 ${collapsed ? 'px-3' : 'px-5'}`}>
         {!collapsed && (
           <div className="flex flex-col gap-1">
-            <img src={logoSinea} alt="SINEA" className="h-10 w-auto" width={860} height={208} />
-            <p className="text-xs text-sidebar-foreground/70">{user?.name}</p>
+            <img src={logoSinea} alt="SINEA" className="h-7 w-auto max-w-[120px] object-contain object-left" width={860} height={208} />
+            <p className="mt-2 text-[11px] text-sidebar-foreground/60">Segurança do paciente</p>
           </div>
         )}
+        {collapsed && <Activity className="h-5 w-5 text-sidebar-primary" aria-label="SINEA" />}
       </SidebarHeader>
 
       <SidebarContent>
@@ -56,8 +58,8 @@ export function AppSidebar() {
             <SidebarMenu>
               {navigationItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <NavLink to={item.url} end className={getNavClass}>
+                  <SidebarMenuButton asChild className="h-11" tooltip={item.title}>
+                    <NavLink to={item.url} end className={getNavClass} aria-label={item.title} onClick={closeMobileMenu}>
                       <item.icon className="h-4 w-4" />
                       {!collapsed && <span>{item.title}</span>}
                     </NavLink>
@@ -75,8 +77,8 @@ export function AppSidebar() {
               <SidebarMenu>
                 {adminItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
-                      <NavLink to={item.url} className={getNavClass}>
+                    <SidebarMenuButton asChild className="h-11" tooltip={item.title}>
+                      <NavLink to={item.url} className={getNavClass} aria-label={item.title} onClick={closeMobileMenu}>
                         <item.icon className="h-4 w-4" />
                         {!collapsed && <span>{item.title}</span>}
                       </NavLink>
@@ -93,8 +95,8 @@ export function AppSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <NavLink to="/dashboard/configuracoes" className={getNavClass}>
+                <SidebarMenuButton asChild className="h-11" tooltip="Configurações">
+                  <NavLink to="/dashboard/configuracoes" className={getNavClass} aria-label="Configurações" onClick={closeMobileMenu}>
                     <Settings className="h-4 w-4" />
                     {!collapsed && <span>Configurações</span>}
                   </NavLink>
@@ -108,7 +110,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border p-4">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={logout} className="hover:bg-destructive/10 hover:text-destructive">
+            <SidebarMenuButton tooltip="Sair" onClick={logout} className="hover:bg-destructive/10 hover:text-destructive">
               <LogOut className="h-4 w-4" />
               {!collapsed && <span>Sair</span>}
             </SidebarMenuButton>

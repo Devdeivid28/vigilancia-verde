@@ -8,8 +8,8 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 180 20% 15%;
+    --background: 160 14% 97%;
+    --foreground: 176 24% 16%;
 
     --card: 0 0% 100%;
     --card-foreground: 180 20% 15%;
@@ -17,14 +17,14 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 180 20% 15%;
 
-    --primary: 174 62% 47%;
+    --primary: 173 67% 30%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 180 15% 92%;
     --secondary-foreground: 180 20% 15%;
 
     --muted: 180 15% 95%;
-    --muted-foreground: 180 10% 45%;
+    --muted-foreground: 176 9% 40%;
 
     --accent: 174 45% 88%;
     --accent-foreground: 174 62% 25%;
@@ -34,13 +34,13 @@ All colors MUST be HSL.
 
     --border: 180 15% 88%;
     --input: 180 15% 90%;
-    --ring: 174 62% 47%;
+    --ring: 173 67% 30%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    --sidebar-background: 180 25% 15%;
+    --sidebar-background: 176 30% 13%;
     --sidebar-foreground: 180 10% 85%;
-    --sidebar-primary: 174 62% 47%;
+    --sidebar-primary: 167 59% 70%;
     --sidebar-primary-foreground: 0 0% 100%;
     --sidebar-accent: 180 20% 20%;
     --sidebar-accent-foreground: 180 10% 90%;
@@ -54,6 +54,14 @@ All colors MUST be HSL.
     --status-pending: 45 93% 47%;
     --status-completed: 142 76% 36%;
     --status-archived: 215 16% 47%;
+    --chart-1: 173 67% 30%;
+    --chart-2: 207 64% 49%;
+    --chart-3: 38 83% 47%;
+    --chart-4: 344 54% 52%;
+    --chart-5: 215 16% 47%;
+    --status-pending: 38 83% 36%;
+    --status-completed: 156 62% 30%;
+    --shadow-soft: 0 3px 14px hsl(176 24% 16% / 0.04);
   }
 
   .dark {
@@ -93,6 +101,15 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 180 10% 90%;
     --sidebar-border: 180 20% 20%;
     --sidebar-ring: 174 62% 47%;
+    --chart-1: 167 59% 60%;
+    --chart-2: 207 70% 65%;
+    --chart-3: 38 83% 63%;
+    --chart-4: 344 65% 70%;
+    --chart-5: 215 16% 67%;
+    --status-pending: 38 83% 63%;
+    --status-completed: 156 62% 60%;
+    --status-archived: 215 16% 67%;
+    --shadow-soft: 0 3px 14px hsl(0 0% 0% / 0.12);
   }
 }
 
@@ -103,5 +120,47 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0;
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+@layer components {
+  .page-heading {
+    @apply text-2xl font-semibold leading-tight text-foreground;
+    letter-spacing: 0;
+  }
+  .dashboard-content > div > div:first-child h1 {
+    @apply text-2xl font-semibold leading-tight;
+  }
+  .dashboard-content > div > div:first-child {
+    @apply gap-4;
+  }
+  .notification-form {
+    @apply min-h-screen bg-card py-6 sm:py-10;
+  }
+  .notification-form .form-surface {
+    @apply rounded-none border-0 bg-transparent shadow-none;
+  }
+  .notification-form .form-heading {
+    @apply border-b border-border px-0 pb-6 mb-7;
+  }
+  .notification-form .form-fields {
+    @apply px-0;
+  }
+  .notification-form input, .notification-form textarea, .notification-form [role='combobox'] {
+    @apply bg-background;
+  }
+  .notification-form input { min-width: 0; }
+  .notification-form label { @apply leading-relaxed; }
+  .notification-form [role='radio'], .notification-form [role='checkbox'] { flex-shrink: 0; }
+  .notification-form form > div:last-child { @apply border-t border-border pt-6; }
+  .notification-form h3 { @apply text-xl sm:text-2xl leading-tight; letter-spacing: 0; }
+  .notification-form .form-heading > div > div:last-child { min-width: 0; }
+  .notification-form [role='radiogroup'] { @apply gap-3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

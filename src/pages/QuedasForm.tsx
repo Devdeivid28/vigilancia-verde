@@ -7,7 +7,7 @@ const QuedasForm = () => (
     title="Quedas"
     subtitle="Notificação de Queda de Paciente"
     icon={TrendingDown}
-    iconClassName="bg-gradient-to-br from-orange-500 to-red-500"
+    iconClassName="bg-status-pending/10 text-status-pending"
     choiceLabel="Tipo de Queda"
     choices={tiposQueda}
     extraField={{ label: 'Houve lesão?', options: [{ value: 'sim', label: 'Sim' }, { value: 'nao', label: 'Não' }, { value: 'naosei', label: 'Não sei' }] }}

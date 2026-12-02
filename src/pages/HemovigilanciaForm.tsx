@@ -62,7 +62,7 @@ const HemovigilanciaForm = () => {
   const radio = (id: keyof typeof f, label: string, opts: [string, string][]) => (
     <div className="space-y-2">
       <Label>{label} *</Label>
-      <RadioGroup value={f[id] as string} onValueChange={set(id)} className="flex gap-4">
+      <RadioGroup value={f[id] as string} onValueChange={set(id)} className="flex flex-wrap gap-4">
         {opts.map(([v, l]) => (
           <div key={v} className="flex items-center space-x-2">
             <RadioGroupItem value={v} id={`${id}-${v}`} />
@@ -74,16 +74,16 @@ const HemovigilanciaForm = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-accent/20 py-8">
+    <div className="notification-form">
       <div className="container max-w-3xl mx-auto px-4">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
           <ArrowLeft className="h-4 w-4" /> Voltar
         </Link>
-        <Card>
-          <CardHeader>
+        <Card className="form-surface">
+          <CardHeader className="form-heading">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center">
-                <Droplet className="h-6 w-6 text-white" />
+              <div className="w-12 h-12 shrink-0 rounded-lg bg-chart-2/10 text-chart-2 flex items-center justify-center">
+                <Droplet className="h-6 w-6" />
               </div>
               <div>
                 <CardTitle className="text-2xl">Hemovigilância</CardTitle>
@@ -91,7 +91,7 @@ const HemovigilanciaForm = () => {
               </div>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="form-fields">
             <form onSubmit={handleSubmit} className="space-y-6" noValidate>
               <div className="grid md:grid-cols-2 gap-4">
                 {text('nomePaciente', 'Nome do Paciente')}
@@ -125,7 +125,7 @@ const HemovigilanciaForm = () => {
               </div>
               <div className="space-y-3">
                 <Label>Sinais e Sintomas Apresentados *</Label>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 p-4 border rounded-lg bg-muted/30">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 p-4 border rounded-lg bg-muted/30">
                   {sinaisSintomas.map((s) => (
                     <div key={s} className="flex items-center space-x-2">
                       <Checkbox id={`s-${s}`} checked={f.sintomas.includes(s)} onCheckedChange={() => toggle(s)} />

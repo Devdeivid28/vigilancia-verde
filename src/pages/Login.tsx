@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -17,9 +17,9 @@ const Login = () => {
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
-  if (isAuthenticated) {
-    navigate('/dashboard');
-  }
+  useEffect(() => {
+    if (isAuthenticated) navigate('/dashboard');
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,14 +43,14 @@ const Login = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-accent/20 flex items-center justify-center p-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md space-y-5">
         <div className="text-center">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-4">
             <ArrowLeft className="h-4 w-4" />
             Voltar para página inicial
           </Link>
-          <img src={logoSinea} alt="SINEA" className="h-20 w-auto mx-auto" width={860} height={208} />
+          <img src={logoSinea} alt="SINEA" className="h-11 w-auto max-w-[190px] object-contain mx-auto" width={860} height={208} />
           <p className="text-muted-foreground mt-2">Área de acesso restrito</p>
         </div>
 
@@ -75,6 +75,7 @@ const Login = () => {
                   <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="username"
+                    autoComplete="username"
                     type="text"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
@@ -91,6 +92,7 @@ const Login = () => {
                   <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                   <Input
                     id="password"
+                    autoComplete="current-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -108,14 +110,14 @@ const Login = () => {
           </CardContent>
         </Card>
 
-        <Card className="bg-muted/50">
+        <Card className="bg-transparent border-0 shadow-none">
           <CardHeader>
             <CardTitle className="text-sm">Usuários de Teste</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm">
               {testUsers.map((user) => (
-                <div key={user.username} className="flex justify-between items-center py-1">
+                <div key={user.username} className="flex flex-wrap justify-between items-center gap-2 py-1">
                   <span className="font-medium">{user.role}:</span>
                   <code className="bg-background px-2 py-1 rounded text-xs">
                     {user.username} / {user.password}

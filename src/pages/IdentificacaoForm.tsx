@@ -7,7 +7,7 @@ const IdentificacaoForm = () => (
     title="Identificação"
     subtitle="Notificação de Falha de Identificação do Paciente"
     icon={BadgeCheck}
-    iconClassName="bg-gradient-to-br from-indigo-500 to-purple-500"
+    iconClassName="bg-chart-2/10 text-chart-2"
     choiceLabel="Evento de Identificação"
     choices={eventosIdentificacao}
   />

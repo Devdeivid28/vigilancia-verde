@@ -19,9 +19,9 @@ const Pendentes = () => {
   };
 
   const priorityColors = {
-    high: 'bg-red-500',
-    medium: 'bg-yellow-500',
-    low: 'bg-green-500',
+    high: 'bg-destructive',
+    medium: 'bg-status-pending',
+    low: 'bg-status-completed',
   };
 
   const priorityLabels = {
@@ -43,9 +43,9 @@ const Pendentes = () => {
         {notifications.map((notification) => (
           <Card key={notification.id} className="hover:shadow-md transition-shadow">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <Clock className="h-4 w-4 text-muted-foreground" />
                     <CardTitle className="text-lg">{notification.type}</CardTitle>
                   </div>
@@ -53,13 +53,13 @@ const Pendentes = () => {
                     Setor: {notification.sector} • Data: {notification.date}
                   </p>
                 </div>
-                <Badge variant="outline" className={`${priorityColors[notification.priority]} text-white border-0`}>
+                <Badge variant="outline" className={`${priorityColors[notification.priority]} text-primary-foreground border-0`}>
                   {priorityLabels[notification.priority]}
                 </Badge>
               </div>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   onClick={() => markAsResponded(notification.id)}
                   className="gap-2"
@@ -76,7 +76,7 @@ const Pendentes = () => {
         {notifications.length === 0 && (
           <Card>
             <CardContent className="flex flex-col items-center justify-center py-12">
-              <CheckCircle2 className="h-12 w-12 text-green-500 mb-4" />
+              <CheckCircle2 className="h-12 w-12 text-status-completed mb-4" />
               <p className="text-lg font-medium">Nenhuma notificação pendente</p>
               <p className="text-sm text-muted-foreground">Todas as notificações foram respondidas!</p>
             </CardContent>

@@ -18,7 +18,7 @@ const Configuracoes = () => {
       <div className="grid gap-6 max-w-2xl">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 min-w-0">
               <Settings className="h-5 w-5" />
               Notificações
             </CardTitle>
@@ -27,7 +27,7 @@ const Configuracoes = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <Label htmlFor="email-notifications">Notificações por E-mail</Label>
                 <p className="text-sm text-muted-foreground">
@@ -37,7 +37,7 @@ const Configuracoes = () => {
               <Switch id="email-notifications" />
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <Label htmlFor="priority-alerts">Alertas de Prioridade</Label>
                 <p className="text-sm text-muted-foreground">
@@ -57,7 +57,7 @@ const Configuracoes = () => {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <Label htmlFor="auto-archive">Arquivamento Automático</Label>
                 <p className="text-sm text-muted-foreground">
@@ -67,7 +67,7 @@ const Configuracoes = () => {
               <Switch id="auto-archive" defaultChecked />
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <Label htmlFor="compact-view">Visualização Compacta</Label>
                 <p className="text-sm text-muted-foreground">

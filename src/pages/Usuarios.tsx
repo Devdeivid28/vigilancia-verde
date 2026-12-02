@@ -29,9 +29,9 @@ const roleLabels: Record<UserRole, string> = {
 
 const roleBadgeVariant: Record<UserRole, string> = {
   admin: 'bg-primary/10 text-primary border-primary/20',
-  tecnovigilancia: 'bg-blue-500/10 text-blue-700 border-blue-500/20',
-  farmacovigilancia: 'bg-amber-500/10 text-amber-700 border-amber-500/20',
-  hemovigilancia: 'bg-red-500/10 text-red-700 border-red-500/20',
+  tecnovigilancia: 'bg-chart-2/10 text-chart-2 border-chart-2/20',
+  farmacovigilancia: 'bg-status-pending/10 text-status-pending border-status-pending/20',
+  hemovigilancia: 'bg-destructive/10 text-destructive border-destructive/20',
 };
 
 const initialUsers: SystemUser[] = [
@@ -92,7 +92,7 @@ const Usuarios = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Gestão de Usuários</h1>
           <p className="text-muted-foreground">Gerencie os usuários e permissões do sistema</p>
@@ -143,13 +143,13 @@ const Usuarios = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 min-w-0">
             <Users className="h-5 w-5" />
             Usuários Cadastrados ({users.length})
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <Table>
+          <Table className="min-w-[650px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Nome</TableHead>
@@ -170,15 +170,15 @@ const Usuarios = () => {
                     </Badge>
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={user.active ? 'bg-green-500/10 text-green-700 border-green-500/20' : 'bg-muted text-muted-foreground'}>
+                    <Badge variant="outline" className={user.active ? 'bg-status-completed/10 text-status-completed border-status-completed/20' : 'bg-muted text-muted-foreground'}>
                       {user.active ? 'Ativo' : 'Inativo'}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="icon" onClick={() => handleEdit(user)}>
+                    <Button variant="ghost" size="icon" aria-label={`Editar ${user.name}`} title="Editar usuário" onClick={() => handleEdit(user)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => handleDelete(user.id)} className="text-destructive hover:text-destructive">
+                    <Button variant="ghost" size="icon" aria-label={`Excluir ${user.name}`} title="Excluir usuário" onClick={() => handleDelete(user.id)} className="text-destructive hover:text-destructive">
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </TableCell>

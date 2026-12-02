@@ -7,7 +7,7 @@ const LesaoPeleForm = () => (
     title="Lesão de Pele"
     subtitle="Notificação de Lesão de Pele / Evento Adverso"
     icon={Bandage}
-    iconClassName="bg-gradient-to-br from-pink-500 to-rose-500"
+    iconClassName="bg-chart-4/10 text-chart-4"
     choiceLabel="Tipo de Lesão"
     choices={tiposLesao}
     notifierRequired

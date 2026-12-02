@@ -34,7 +34,7 @@ const Pesquisa = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
+          <CardTitle className="flex items-center gap-2 min-w-0">
             <Filter className="h-5 w-5" />
             Filtros de Pesquisa
           </CardTitle>
@@ -98,14 +98,14 @@ const Pesquisa = () => {
         {mockResults.map((result) => (
           <Card key={result.id} className="hover:shadow-md transition-shadow">
             <CardContent className="p-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h3 className="font-medium">{result.type}</h3>
                   <p className="text-sm text-muted-foreground">
                     Setor: {result.sector} • {result.date}
                   </p>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-sm text-muted-foreground">
                     {statusLabels[result.status]}
                   </span>

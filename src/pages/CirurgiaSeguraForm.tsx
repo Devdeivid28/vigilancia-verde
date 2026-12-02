@@ -7,7 +7,7 @@ const CirurgiaSeguraForm = () => (
     title="Cirurgia Segura"
     subtitle="Notificação de Evento Adverso Cirúrgico"
     icon={Stethoscope}
-    iconClassName="bg-gradient-to-br from-sky-500 to-indigo-500"
+    iconClassName="bg-primary/10 text-primary"
     choiceLabel="Evento Adverso"
     choices={eventosCirurgicos}
   />

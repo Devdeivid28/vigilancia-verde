@@ -1,134 +1,45 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, Pill, Droplet, LogIn, SprayCan, TrendingDown, BadgeCheck, Bandage, Stethoscope } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { FileText, Pill, Droplet, LogIn, SprayCan, TrendingDown, BadgeCheck, Bandage, Stethoscope, ArrowUpRight } from 'lucide-react';
 import logoSinea from '@/assets/sinea-logo-tipo-gradiente.png';
 
-const Home = () => {
-  const sectors = [
-    {
-      id: 'tecnovigilancia',
-      title: 'Tecnovigilância',
-      description: 'Notificações de artigos e equipamentos médicos',
-      icon: FileText,
-      path: '/tecnovigilancia/form',
-      color: 'from-teal-500 to-cyan-500',
-    },
-    {
-      id: 'farmacovigilancia',
-      title: 'Farmacovigilância',
-      description: 'Notificações de eventos adversos relacionados a medicamentos',
-      icon: Pill,
-      path: '/farmacovigilancia/form',
-      color: 'from-emerald-500 to-teal-500',
-    },
-    {
-      id: 'hemovigilancia',
-      title: 'Hemovigilância',
-      description: 'Notificações de incidentes transfusionais',
-      icon: Droplet,
-      path: '/hemovigilancia/form',
-      color: 'from-cyan-500 to-blue-500',
-    },
-    {
-      id: 'saneantes',
-      title: 'Saneantes',
-      description: 'Notificações de ocorrências com produtos saneantes',
-      icon: SprayCan,
-      path: '/saneantes/form',
-      color: 'from-lime-500 to-emerald-500',
-    },
-    {
-      id: 'quedas',
-      title: 'Quedas',
-      description: 'Notificações de quedas de pacientes',
-      icon: TrendingDown,
-      path: '/quedas/form',
-      color: 'from-orange-500 to-red-500',
-    },
-    {
-      id: 'identificacao',
-      title: 'Identificação',
-      description: 'Notificações de falha de identificação do paciente',
-      icon: BadgeCheck,
-      path: '/identificacao/form',
-      color: 'from-indigo-500 to-purple-500',
-    },
-    {
-      id: 'lesao-pele',
-      title: 'Lesão de Pele',
-      description: 'Notificações de lesões de pele e eventos adversos',
-      icon: Bandage,
-      path: '/lesao-pele/form',
-      color: 'from-pink-500 to-rose-500',
-    },
-    {
-      id: 'cirurgia-segura',
-      title: 'Cirurgia Segura',
-      description: 'Notificações de eventos adversos cirúrgicos',
-      icon: Stethoscope,
-      path: '/cirurgia-segura/form',
-      color: 'from-sky-500 to-indigo-500',
-    },
-  ];
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-accent/20">
-      <div className="container mx-auto px-4 py-8">
-        <header className="flex justify-between items-center mb-12">
-          <div>
-            <img src={logoSinea} alt="SINEA" className="h-24 w-auto mb-2" width={860} height={208} />
-            <p className="text-lg text-muted-foreground">
-              Sistema de Notificação de Eventos Adversos
-            </p>
-          </div>
-          <Link to="/login">
-            <Button size="lg" className="gap-2">
-              <LogIn className="h-5 w-5" />
-              Login Interno
-            </Button>
-          </Link>
-        </header>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {sectors.map((sector) => {
-            const Icon = sector.icon;
-            return (
-              <Link key={sector.id} to={sector.path} className="group">
-                <Card className="h-full hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-2 hover:border-primary">
-                  <CardHeader>
-                    <div className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${sector.color} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                      <Icon className="h-8 w-8 text-white" />
-                    </div>
-                    <CardTitle className="text-2xl">{sector.title}</CardTitle>
-                    <CardDescription className="text-base">
-                      {sector.description}
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                      Fazer Notificação
-                    </Button>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Card className="max-w-2xl mx-auto bg-primary/5 border-primary/20">
-            <CardContent className="pt-6">
-              <h3 className="text-lg font-semibold mb-2">Notificação Anônima</h3>
-              <p className="text-muted-foreground">
-                As notificações podem ser feitas de forma anônima. O e-mail para acompanhamento é opcional.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
+const sectors = [
+  { title: 'Tecnovigilância', description: 'Notificações de artigos e equipamentos médicos', icon: FileText, path: '/tecnovigilancia/form', color: 'bg-primary/10 text-primary' },
+  { title: 'Farmacovigilância', description: 'Notificações de eventos adversos relacionados a medicamentos', icon: Pill, path: '/farmacovigilancia/form', color: 'bg-status-completed/10 text-status-completed' },
+  { title: 'Hemovigilância', description: 'Notificações de incidentes transfusionais', icon: Droplet, path: '/hemovigilancia/form', color: 'bg-chart-2/10 text-chart-2' },
+  { title: 'Saneantes', description: 'Notificações de ocorrências com produtos saneantes', icon: SprayCan, path: '/saneantes/form', color: 'bg-status-completed/10 text-status-completed' },
+  { title: 'Quedas', description: 'Notificações de quedas de pacientes', icon: TrendingDown, path: '/quedas/form', color: 'bg-status-pending/10 text-status-pending' },
+  { title: 'Identificação', description: 'Notificações de falha de identificação do paciente', icon: BadgeCheck, path: '/identificacao/form', color: 'bg-chart-2/10 text-chart-2' },
+  { title: 'Lesão de Pele', description: 'Notificações de lesões de pele e eventos adversos', icon: Bandage, path: '/lesao-pele/form', color: 'bg-chart-4/10 text-chart-4' },
+  { title: 'Cirurgia Segura', description: 'Notificações de eventos adversos cirúrgicos', icon: Stethoscope, path: '/cirurgia-segura/form', color: 'bg-primary/10 text-primary' },
+];
+const Home = () => (
+  <div className="min-h-screen bg-background">
+    <header className="border-b border-border bg-card">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
+        <img src={logoSinea} alt="SINEA" className="h-10 w-auto max-w-[165px] object-contain" width={860} height={208} />
+        <Button asChild variant="outline" size="sm"><Link to="/login"><LogIn className="h-4 w-4" />Acesso interno</Link></Button>
       </div>
-    </div>
-  );
-};
-
+    </header>
+    <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
+      <div className="mb-8"><p className="mb-2 text-sm font-medium text-primary">Segurança do paciente</p><h1 className="text-2xl font-semibold leading-tight sm:text-3xl">Sistema de Notificação de Eventos Adversos</h1></div>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {sectors.map(({ icon: Icon, ...sector }) => (
+          <Link key={sector.path} to={sector.path} className="group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Card className="h-full transition-colors group-hover:border-primary/50">
+              <CardContent className="flex h-full flex-col p-5">
+                <div className="mb-5 flex items-center justify-between"><div className={`flex h-11 w-11 items-center justify-center rounded-lg ${sector.color}`}><Icon className="h-5 w-5" /></div><ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary" /></div>
+                <h2 className="break-words text-lg font-semibold leading-snug">{sector.title}</h2>
+                <p className="mt-2 mb-6 text-sm leading-relaxed text-muted-foreground">{sector.description}</p>
+                <span className="mt-auto border-t border-border pt-4 text-sm font-medium text-primary">Fazer notificação</span>
+              </CardContent>
+            </Card>
+          </Link>
+        ))}
+      </div>
+      <footer className="mt-8 border-t border-border pt-5 text-xs text-muted-foreground">SINEA · Sistema de Notificação de Eventos Adversos</footer>
+    </main>
+  </div>
+);
 export default Home;

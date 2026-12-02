@@ -23,9 +23,9 @@ const Arquivadas = () => {
         {notifications.map((notification) => (
           <Card key={notification.id} className="opacity-80 hover:opacity-100 transition-opacity">
             <CardHeader className="pb-3">
-              <div className="flex items-start justify-between">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
                     <Archive className="h-4 w-4 text-muted-foreground" />
                     <CardTitle className="text-lg">{notification.type}</CardTitle>
                   </div>
@@ -36,7 +36,7 @@ const Arquivadas = () => {
                     Notificação: {notification.date} • Arquivada: {notification.archivedDate}
                   </p>
                 </div>
-                <Badge variant="outline" className="bg-gray-100">
+                <Badge variant="outline" className="bg-muted">
                   Arquivada
                 </Badge>
               </div>

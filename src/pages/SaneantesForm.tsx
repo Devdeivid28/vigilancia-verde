@@ -36,18 +36,18 @@ const SaneantesForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-muted/30 to-accent/20 py-8">
+    <div className="notification-form">
       <div className="container max-w-3xl mx-auto px-4">
         <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
           <ArrowLeft className="h-4 w-4" />
           Voltar
         </Link>
 
-        <Card>
-          <CardHeader>
+        <Card className="form-surface">
+          <CardHeader className="form-heading">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-lime-500 to-emerald-500 flex items-center justify-center">
-                <SprayCan className="h-6 w-6 text-white" />
+              <div className="w-12 h-12 shrink-0 rounded-lg bg-status-completed/10 text-status-completed flex items-center justify-center">
+                <SprayCan className="h-6 w-6" />
               </div>
               <div>
                 <CardTitle className="text-2xl">Saneantes</CardTitle>
@@ -55,7 +55,7 @@ const SaneantesForm = () => {
               </div>
             </div>
           </CardHeader>
-          <CardContent>
+          <CardContent className="form-fields">
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2"><Label htmlFor="dataOcorrencia">Data da Ocorrência *</Label><Input id="dataOcorrencia" type="date" max={today()} value={formData.dataOcorrencia} onChange={(e) => setFormData({ ...formData, dataOcorrencia: e.target.value })} required /></div>
