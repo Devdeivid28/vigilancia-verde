@@ -21,6 +21,9 @@ export default {
           4: 'hsl(var(--chart-4))',
           5: 'hsl(var(--chart-5))',
         },
+        icon: {
+          foreground: 'hsl(var(--icon-foreground))',
+        },
         status: {
           pending: 'hsl(var(--status-pending))',
           completed: 'hsl(var(--status-completed))',
