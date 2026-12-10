@@ -8,3 +8,9 @@
 - [x] Refresh dashboard navigation and management page presentation
 - [x] Add simple charts and clearly identified demonstration indicators
 - [x] Verify desktop/mobile screens and navigation
+
+- [ ] Reorganize frontend authentication and users without visual changes
+- [ ] Add CPF access, permission guards, password change and inactivity warning
+- [ ] Prepare independent downloadable Express/Prisma backend and installation guide
+- [ ] Test security rules and complete authentication/user-management flows
+- [ ] Keep user data limited to the fields specified in the supplied document
