@@ -1,13 +1,43 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Archive } from 'lucide-react';
+import {
+  NotificationDetailsDialog,
+  type NotificationDetails,
+} from '@/components/notifications/NotificationDetailsDialog';
 
 const Arquivadas = () => {
-  const notifications = [
-    { id: 1, type: 'Tecnovigilância', sector: 'Ortopedia', date: '2025-09-28', archivedDate: '2025-10-05' },
-    { id: 2, type: 'Farmacovigilância', sector: 'Cardiologia', date: '2025-09-25', archivedDate: '2025-10-03' },
-    { id: 3, type: 'Hemovigilância', sector: 'UTI', date: '2025-09-20', archivedDate: '2025-09-30' },
+  const notifications: NotificationDetails[] = [
+    {
+      id: 1,
+      type: 'Tecnovigilância',
+      sector: 'Ortopedia',
+      date: '2025-09-28',
+      status: 'archived',
+      archivedDate: '2025-10-05',
+      description: 'Queixa técnica relacionada a material utilizado durante procedimento ortopédico.',
+      response: 'Análise concluída pela Tecnovigilância, com orientações registradas e fornecedor comunicado.',
+    },
+    {
+      id: 2,
+      type: 'Farmacovigilância',
+      sector: 'Cardiologia',
+      date: '2025-09-25',
+      status: 'archived',
+      archivedDate: '2025-10-03',
+      description: 'Suspeita de reação adversa após administração de medicamento no setor de Cardiologia.',
+      response: 'Caso avaliado e acompanhado pela equipe de Farmacovigilância até a estabilização do quadro relatado.',
+    },
+    {
+      id: 3,
+      type: 'Hemovigilância',
+      sector: 'UTI',
+      date: '2025-09-20',
+      status: 'archived',
+      archivedDate: '2025-09-30',
+      description: 'Incidente identificado durante o processo transfusional e comunicado imediatamente à vigilância.',
+      response: 'Investigação concluída, medidas preventivas definidas e devolutiva entregue à equipe da UTI.',
+    },
   ];
 
   return (
@@ -42,7 +72,7 @@ const Arquivadas = () => {
               </div>
             </CardHeader>
             <CardContent>
-              <Button variant="outline" size="sm">Ver Detalhes</Button>
+              <NotificationDetailsDialog notification={notification} triggerSize="sm" />
             </CardContent>
           </Card>
         ))}

@@ -3,12 +3,43 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, Archive } from 'lucide-react';
 import { toast } from 'sonner';
+import {
+  NotificationDetailsDialog,
+  type NotificationDetails,
+} from '@/components/notifications/NotificationDetailsDialog';
 
 const Respondidas = () => {
-  const notifications = [
-    { id: 1, type: 'Hemovigilância', sector: 'Centro Cirúrgico', date: '2025-10-06', respondedDate: '2025-10-07' },
-    { id: 2, type: 'Tecnovigilância', sector: 'UTI', date: '2025-10-05', respondedDate: '2025-10-06' },
-    { id: 3, type: 'Farmacovigilância', sector: 'Clínica Médica', date: '2025-10-04', respondedDate: '2025-10-05' },
+  const notifications: NotificationDetails[] = [
+    {
+      id: 1,
+      type: 'Hemovigilância',
+      sector: 'Centro Cirúrgico',
+      date: '2025-10-06',
+      status: 'completed',
+      respondedDate: '2025-10-07',
+      description: 'Sinais de reação identificados durante a administração de hemocomponente.',
+      response: 'A equipe de Hemovigilância analisou o caso e orientou a unidade sobre o acompanhamento e os registros necessários.',
+    },
+    {
+      id: 2,
+      type: 'Tecnovigilância',
+      sector: 'UTI',
+      date: '2025-10-05',
+      status: 'completed',
+      respondedDate: '2025-10-06',
+      description: 'Apresentação de falha recorrente em equipamento utilizado no monitoramento do paciente.',
+      response: 'O equipamento foi retirado de uso e encaminhado para avaliação da manutenção especializada.',
+    },
+    {
+      id: 3,
+      type: 'Farmacovigilância',
+      sector: 'Clínica Médica',
+      date: '2025-10-04',
+      status: 'completed',
+      respondedDate: '2025-10-05',
+      description: 'Evento adverso relatado após administração de medicamento prescrito pela equipe médica.',
+      response: 'A Farmacovigilância registrou a análise farmacoterapêutica e comunicou o desfecho ao setor notificante.',
+    },
   ];
 
   const archiveNotification = (id: number) => {
@@ -48,7 +79,7 @@ const Respondidas = () => {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline">Ver Detalhes</Button>
+                <NotificationDetailsDialog notification={notification} />
                 <Button
                   variant="outline"
                   onClick={() => archiveNotification(notification.id)}

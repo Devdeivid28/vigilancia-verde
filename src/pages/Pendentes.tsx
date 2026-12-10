@@ -4,13 +4,49 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Clock, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
+import {
+  NotificationDetailsDialog,
+  type NotificationDetails,
+} from '@/components/notifications/NotificationDetailsDialog';
 
 const Pendentes = () => {
-  const [notifications, setNotifications] = useState([
-    { id: 1, type: 'Tecnovigilância', sector: 'UTI', date: '2025-10-07', priority: 'high' },
-    { id: 2, type: 'Farmacovigilância', sector: 'Pediatria', date: '2025-10-06', priority: 'medium' },
-    { id: 3, type: 'Tecnovigilância', sector: 'Emergência', date: '2025-10-05', priority: 'low' },
-    { id: 4, type: 'Hemovigilância', sector: 'Centro Cirúrgico', date: '2025-10-04', priority: 'high' },
+  const [notifications, setNotifications] = useState<NotificationDetails[]>([
+    {
+      id: 1,
+      type: 'Tecnovigilância',
+      sector: 'UTI',
+      date: '2025-10-07',
+      status: 'pending',
+      priority: 'high',
+      description: 'Falha identificada no funcionamento de equipamento médico durante a assistência no setor.',
+    },
+    {
+      id: 2,
+      type: 'Farmacovigilância',
+      sector: 'Pediatria',
+      date: '2025-10-06',
+      status: 'pending',
+      priority: 'medium',
+      description: 'Relato de evento adverso após a administração de medicamento, com acompanhamento da equipe assistencial.',
+    },
+    {
+      id: 3,
+      type: 'Tecnovigilância',
+      sector: 'Emergência',
+      date: '2025-10-05',
+      status: 'pending',
+      priority: 'low',
+      description: 'Queixa técnica referente a artigo médico-hospitalar utilizado durante o atendimento.',
+    },
+    {
+      id: 4,
+      type: 'Hemovigilância',
+      sector: 'Centro Cirúrgico',
+      date: '2025-10-04',
+      status: 'pending',
+      priority: 'high',
+      description: 'Reação observada durante a administração de hemocomponente, com avaliação imediata da equipe.',
+    },
   ]);
 
   const markAsResponded = (id: number) => {
@@ -53,8 +89,8 @@ const Pendentes = () => {
                     Setor: {notification.sector} • Data: {notification.date}
                   </p>
                 </div>
-                <Badge variant="outline" className={`${priorityColors[notification.priority]} text-primary-foreground border-0`}>
-                  {priorityLabels[notification.priority]}
+                <Badge variant="outline" className={`${notification.priority ? priorityColors[notification.priority] : ''} text-primary-foreground border-0`}>
+                  {notification.priority ? priorityLabels[notification.priority] : 'Sem prioridade'}
                 </Badge>
               </div>
             </CardHeader>
@@ -67,7 +103,7 @@ const Pendentes = () => {
                   <CheckCircle2 className="h-4 w-4" />
                   Marcar como Respondida
                 </Button>
-                <Button variant="outline">Ver Detalhes</Button>
+                <NotificationDetailsDialog notification={notification} />
               </div>
             </CardContent>
           </Card>

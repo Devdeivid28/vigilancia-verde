@@ -5,16 +5,46 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, Filter } from 'lucide-react';
+import {
+  NotificationDetailsDialog,
+  type NotificationDetails,
+} from '@/components/notifications/NotificationDetailsDialog';
 
 const Pesquisa = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterType, setFilterType] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
 
-  const mockResults = [
-    { id: 1, type: 'Tecnovigilância', sector: 'UTI', date: '2025-10-07', status: 'pending' },
-    { id: 2, type: 'Farmacovigilância', sector: 'Pediatria', date: '2025-10-06', status: 'completed' },
-    { id: 3, type: 'Hemovigilância', sector: 'Centro Cirúrgico', date: '2025-10-05', status: 'archived' },
+  const mockResults: NotificationDetails[] = [
+    {
+      id: 1,
+      type: 'Tecnovigilância',
+      sector: 'UTI',
+      date: '2025-10-07',
+      status: 'pending',
+      priority: 'high',
+      description: 'Falha identificada no funcionamento de equipamento médico durante a assistência no setor.',
+    },
+    {
+      id: 2,
+      type: 'Farmacovigilância',
+      sector: 'Pediatria',
+      date: '2025-10-06',
+      status: 'completed',
+      respondedDate: '2025-10-07',
+      description: 'Relato de evento adverso após a administração de medicamento, com acompanhamento da equipe assistencial.',
+      response: 'A Farmacovigilância concluiu a análise do caso e encaminhou as orientações ao setor notificante.',
+    },
+    {
+      id: 3,
+      type: 'Hemovigilância',
+      sector: 'Centro Cirúrgico',
+      date: '2025-10-05',
+      status: 'archived',
+      archivedDate: '2025-10-08',
+      description: 'Reação observada durante a administração de hemocomponente, com avaliação imediata da equipe.',
+      response: 'Investigação concluída pela Hemovigilância e notificação arquivada após a devolutiva ao setor.',
+    },
   ];
 
   const statusLabels = {
@@ -109,7 +139,7 @@ const Pesquisa = () => {
                   <span className="text-sm text-muted-foreground">
                     {statusLabels[result.status]}
                   </span>
-                  <Button variant="outline" size="sm">Ver</Button>
+                  <NotificationDetailsDialog notification={result} triggerLabel="Ver" triggerSize="sm" />
                 </div>
               </div>
             </CardContent>
