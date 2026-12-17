@@ -8,7 +8,7 @@ import { DashboardCharts } from '@/components/dashboard/DashboardCharts';
 import { demoSectors, demoTotal } from '@/lib/dashboard-demo';
 
 const Dashboard = () => {
-  const { user } = useAuth();
+  const { user, hasPermission } = useAuth();
   const stats = [
     { title: 'Total de notificações', value: demoTotal, detail: 'Registros no período', icon: FileText, color: 'text-primary bg-primary/10', path: '/dashboard/pesquisa' },
     { title: 'Pendentes', value: 12, detail: 'Aguardando resposta', icon: Clock, color: 'text-status-pending bg-status-pending/10', path: '/dashboard/pendentes' },
@@ -25,7 +25,7 @@ const Dashboard = () => {
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="mb-2 text-sm text-muted-foreground">{user?.role === 'admin' ? 'Visão administrativa' : 'Visão de vigilância'}</p>
+          <p className="mb-2 text-sm text-muted-foreground">{hasPermission('usuarios.ver') ? 'Visão administrativa' : 'Visão de vigilância'}</p>
           <h1 className="page-heading">Painel de notificações</h1>
           <p className="mt-2 text-sm text-muted-foreground">Bem-vindo, {user?.name}.</p>
         </div>

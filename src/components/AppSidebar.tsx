@@ -18,7 +18,7 @@ import logoSinea from '@/assets/sinea-logo-tipo-gradiente.png';
 
 export function AppSidebar() {
   const { state, isMobile, setOpenMobile } = useSidebar();
-  const { user, logout } = useAuth();
+  const { hasPermission, logout } = useAuth();
   const collapsed = !isMobile && state === 'collapsed';
   const closeMobileMenu = () => { if (isMobile) setOpenMobile(false); };
 
@@ -30,7 +30,7 @@ export function AppSidebar() {
     { title: 'Pesquisa', url: '/dashboard/pesquisa', icon: Search },
   ];
 
-  const adminItems = user?.role === 'admin' ? [
+  const adminItems = hasPermission('usuarios.ver') ? [
     { title: 'Gestão de Usuários', url: '/dashboard/usuarios', icon: Users },
   ] : [];
 
@@ -56,7 +56,7 @@ export function AppSidebar() {
           <SidebarGroupLabel>Navegação</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {navigationItems.map((item) => (
+              {navigationItems.filter(item => hasPermission(item.url === '/dashboard' ? 'painel.ver' : item.url === '/dashboard/pesquisa' ? 'pesquisa.ver' : 'notificacoes.ver')).map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild className="h-11" tooltip={item.title}>
                     <NavLink to={item.url} end className={getNavClass} aria-label={item.title} onClick={closeMobileMenu}>

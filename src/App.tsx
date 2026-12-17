@@ -4,11 +4,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "@/contexts/AuthContext";
-import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { ProtectedRoute } from "@/components/guards/ProtectedRoute";
+import { PermissionGate } from "@/components/guards/PermissionGate";
+import ChangePassword from "./features/auth/ChangePassword";
+import AccessDenied from "./features/auth/AccessDenied";
 import { DashboardLayout } from "@/components/DashboardLayout";
 
 import Home from "./pages/Home";
-import Login from "./pages/Login";
+import Login from "./features/auth/Login";
 import TecnovigilanciaForm from "./pages/TecnovigilanciaForm";
 import FarmacovigilanciaForm from "./pages/FarmacovigilanciaForm";
 import HemovigilanciaForm from "./pages/HemovigilanciaForm";
@@ -23,7 +26,7 @@ import Respondidas from "./pages/Respondidas";
 import Arquivadas from "./pages/Arquivadas";
 import Pesquisa from "./pages/Pesquisa";
 import Configuracoes from "./pages/Configuracoes";
-import Usuarios from "./pages/Usuarios";
+import Usuarios from "./features/usuarios/Usuarios";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +42,8 @@ const App = () => (
             {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/trocar-senha" element={<ProtectedRoute><ChangePassword /></ProtectedRoute>} />
+            <Route path="/acesso-negado" element={<ProtectedRoute><AccessDenied /></ProtectedRoute>} />
             <Route path="/tecnovigilancia/form" element={<TecnovigilanciaForm />} />
             <Route path="/farmacovigilancia/form" element={<FarmacovigilanciaForm />} />
             <Route path="/hemovigilancia/form" element={<HemovigilanciaForm />} />
@@ -50,53 +55,53 @@ const App = () => (
             
             {/* Protected Routes */}
             <Route path="/dashboard" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="painel.ver" route>
                 <DashboardLayout>
                   <Dashboard />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/pendentes" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="notificacoes.ver" route>
                 <DashboardLayout>
                   <Pendentes />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/respondidas" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="notificacoes.ver" route>
                 <DashboardLayout>
                   <Respondidas />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/arquivadas" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="notificacoes.ver" route>
                 <DashboardLayout>
                   <Arquivadas />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/pesquisa" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="pesquisa.ver" route>
                 <DashboardLayout>
                   <Pesquisa />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/configuracoes" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="configuracoes.ver" route>
                 <DashboardLayout>
                   <Configuracoes />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             <Route path="/dashboard/usuarios" element={
-              <ProtectedRoute>
+              <ProtectedRoute><PermissionGate permission="usuarios.ver" route>
                 <DashboardLayout>
                   <Usuarios />
                 </DashboardLayout>
-              </ProtectedRoute>
+              </PermissionGate></ProtectedRoute>
             } />
             
             {/* Catch all */}
