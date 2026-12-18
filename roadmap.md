@@ -14,3 +14,4 @@
 - [ ] Prepare independent downloadable Express/Prisma backend and installation guide
 - [ ] Test security rules and complete authentication/user-management flows
 - [ ] Keep user data limited to the fields specified in the supplied document
+- [x] Omit IP rate limiting as requested; retain account-based lockout
